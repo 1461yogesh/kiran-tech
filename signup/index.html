@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kiran Tech | Register</title>
+  <link rel="stylesheet" href="../css/Style.css" />
+</head>
+<body class="login-page auth-pending">
+
+  <div class="login-container">
+    <h1>KIRAN TECH</h1>
+    <h2>Create customer portal account</h2>
+
+    <div id="error-message" class="alert alert-error" role="alert"></div>
+    <div id="success-message" class="alert alert-success" role="alert"></div>
+
+    <form id="signupForm" novalidate>
+      <div class="form-group">
+        <label for="name">Contact Name</label>
+        <input type="text" id="name" name="name" placeholder="John Doe" required />
+      </div>
+
+      <div class="form-group">
+        <label for="company">Company Name</label>
+        <input type="text" id="company" name="company" placeholder="Acme Automation Ltd." required />
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Work Email</label>
+        <input type="email" id="email" name="email" placeholder="name@company.com" required autocomplete="email" />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password (6+ characters)</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" required autocomplete="new-password" />
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="••••••••" required autocomplete="new-password" />
+      </div>
+
+      <button type="submit" id="submit-btn" class="login-submit">
+        <span class="spinner" aria-hidden="true"></span>
+        <span class="btn-text">Create Account</span>
+      </button>
+    </form>
+
+    <div class="register-text">
+      Already registered? <a href="../login/">Sign In</a>
+    </div>
+    <a href="../index.html" class="back-home">&larr; Return to Home</a>
+  </div>
+
+  <script type="module">
+    import { redirectIfAuthenticated, signUpUser } from '../js/auth.js';
+
+    await redirectIfAuthenticated();
+
+    const form = document.getElementById('signupForm');
+    const submitBtn = document.getElementById('submit-btn');
+    const errorBox = document.getElementById('error-message');
+    const successBox = document.getElementById('success-message');
+    const btnText = submitBtn.querySelector('.btn-text');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBox.classList.remove('visible');
+      successBox.classList.remove('visible');
+
+      const name = form.elements.name.value.trim();
+      const company = form.elements.company.value.trim();
+      const phone = form.elements.phone.value.trim();
+      const email = form.elements.email.value.trim();
+      const password = form.elements.password.value;
+      const confirmPassword = form.elements.confirmPassword.value;
+
+      if (!name || !company || !phone || !email || !password) {
+        errorBox.textContent = 'All fields are required.';
+        errorBox.classList.add('visible');
+        return;
+      }
+
+      if (password.length < 6) {
+        errorBox.textContent = 'Password must be at least 6 characters.';
+        errorBox.classList.add('visible');
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        errorBox.textContent = 'Passwords do not match.';
+        errorBox.classList.add('visible');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.classList.add('loading');
+      btnText.textContent = 'Registering...';
+
+      try {
+        const data = await signUpUser(email, password, { name, company, phone });
+
+        if (data.user && (!data.user.identities || data.user.identities.length === 0)) {
+          errorBox.textContent = 'An account with this email already exists.';
+          errorBox.classList.add('visible');
+          return;
+        }
+
+        if (data.session) {
+          window.location.replace('../dashboard/');
+          return;
+        }
+
+        successBox.textContent = 'Registration successful! Check your inbox for the confirmation email before signing in.';
+        successBox.classList.add('visible');
+        form.reset();
+      } catch (err) {
+        errorBox.textContent = err.message || 'Registration failed.';
+        errorBox.classList.add('visible');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('loading');
+        btnText.textContent = 'Create Account';
+      }
+    });
+  </script>
+</body>
+</html>

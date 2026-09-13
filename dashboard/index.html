@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiran Tech | Dashboard</title>
+  <link rel="stylesheet" href="../css/Style.css">
+  <script type="module" src="../js/dashboard.js"></script>
+</head>
+<body class="dashboard-page auth-pending">
+
+  <header class="dashboard-header">
+    <a href="../index.html" class="logo">KIRAN TECH</a>
+    <nav>
+      <a href="../dashboard/">Dashboard</a>
+      <a href="../requests/">My Requests</a>
+      <a href="../admin/" data-admin-link hidden>Admin Console</a>
+      <a href="../index.html">Home</a>
+      <button id="logout-btn" class="logout-btn" type="button">Logout</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="dashboard-welcome">
+      <h1 id="welcomeMessage">Welcome to Kiran Tech</h1>
+      <p>Select an automation service discipline to submit project specifications.</p>
+    </section>
+
+    <section class="dashboard-services">
+      <article class="dashboard-card">
+        <div class="card-icon">⚙️</div>
+        <h2>PLC Programming</h2>
+        <p>PLC architecture design, code migration, diagnostic troubleshooting, and site commissioning.</p>
+        <a href="../request/?service=plc" class="dashboard-btn">Request Service</a>
+      </article>
+
+      <article class="dashboard-card">
+        <div class="card-icon">🤖</div>
+        <h2>Robot Programming</h2>
+        <p>Industrial kinematics programming, tooling integration, cell interlocks, and path optimization.</p>
+        <a href="../request/?service=robot" class="dashboard-btn">Request Service</a>
+      </article>
+
+      <article class="dashboard-card">
+        <div class="card-icon">🔧</div>
+        <h2>Mechanical Work</h2>
+        <p>Precision mechanical tooling, frame fabrication, pneumatic retrofits, and plant maintenance.</p>
+        <a href="../request/?service=mechanical" class="dashboard-btn">Request Service</a>
+      </article>
+
+      <article class="dashboard-card">
+        <div class="card-icon">🏭</div>
+        <h2>Automation Components</h2>
+        <p>Sourcing and procurement of authentic PLCs, optical sensors, VFD drives, and control panels.</p>
+        <a href="../request/?service=components" class="dashboard-btn">Request Service</a>
+      </article>
+    </section>
+
+    <section class="my-requests">
+      <h2>Project Activity</h2>
+      <p id="requestSummary">Loading your active tickets...</p>
+      <a href="../requests/" class="dashboard-btn">View My Requests</a>
+    </section>
+  </main>
+
+</body>
+</html>

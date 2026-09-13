@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiran Tech | Service Request</title>
+  <link rel="stylesheet" href="../css/Style.css">
+  <script type="module" src="../js/request.js"></script>
+</head>
+<body class="request-page auth-pending">
+
+  <header class="dashboard-header">
+    <a href="../index.html" class="logo">KIRAN TECH</a>
+    <nav>
+      <a href="../dashboard/">Dashboard</a>
+      <a href="../requests/">My Requests</a>
+      <a href="../admin/" data-admin-link hidden>Admin Console</a>
+      <a href="../index.html">Home</a>
+      <button class="logout-btn" data-logout type="button">Logout</button>
+    </nav>
+  </header>
+
+  <main class="request-container">
+    <h1>Service Request</h1>
+    <p>Submit industrial project specifications to our engineering team.</p>
+
+    <div id="error-message" class="alert alert-error" role="alert"></div>
+
+    <form id="requestForm" novalidate>
+      <div class="form-group">
+        <label for="name">Contact Person</label>
+        <input type="text" id="name" name="name" placeholder="Full name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="company">Company / Plant</label>
+        <input type="text" id="company" name="company" placeholder="Plant or Business name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Direct Phone</label>
+        <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required>
+      </div>
+
+      <div class="form-group">
+        <label for="address">Installation Site / Plant Address</label>
+        <textarea id="address" name="address" rows="3" placeholder="Specify plant location or shipping address" required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="service">Service Category</label>
+        <select id="service" name="service" required>
+          <option value="">Select a service category</option>
+          <option value="plc">PLC Programming</option>
+          <option value="robot">Robot Programming</option>
+          <option value="mechanical">Mechanical Work</option>
+          <option value="components">Automation Components</option>
+        </select>
+      </div>
+
+      <div id="service-fields"></div>
+
+      <div class="form-group">
+        <label for="description">Scope / Problem Description</label>
+        <textarea id="description" name="description" rows="5" placeholder="Detail error codes, machine cycle times, or specific parts needed..." required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="file">Technical Drawing / Backup / File <span class="optional">(optional)</span></label>
+        <input type="file" id="file" name="file">
+        <small>Upload schematics, CAD drawings, or fault logs. Securely stored in Supabase Storage.</small>
+      </div>
+
+      <button type="submit" class="request-submit">
+        <span class="spinner" aria-hidden="true"></span>
+        <span class="btn-text">Submit Request</span>
+      </button>
+
+      <div id="success-message" aria-live="polite"></div>
+    </form>
+  </main>
+
+</body>
+</html>

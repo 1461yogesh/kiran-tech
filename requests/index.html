@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiran Tech | My Requests</title>
+  <link rel="stylesheet" href="../css/Style.css">
+  <script type="module" src="../js/requests.js"></script>
+</head>
+<body class="auth-pending">
+
+  <header class="dashboard-header">
+    <a href="../index.html" class="logo">KIRAN TECH</a>
+    <nav>
+      <a href="../dashboard/">Dashboard</a>
+      <a href="../requests/">My Requests</a>
+      <a href="../admin/" data-admin-link hidden>Admin Console</a>
+      <a href="../index.html">Home</a>
+      <button class="logout-btn" data-logout type="button">Logout</button>
+    </nav>
+  </header>
+
+  <main class="requests-page">
+    <div class="requests-heading">
+      <h1>My Service Requests</h1>
+      <p>Real-time tracking of submitted project tickets and procurement status.</p>
+    </div>
+
+    <section id="requests-list" class="requests-list">
+      <div class="empty-state">Loading your tickets...</div>
+    </section>
+  </main>
+
+</body>
+</html>

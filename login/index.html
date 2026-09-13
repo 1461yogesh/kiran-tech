@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kiran Tech | Sign In</title>
+  <link rel="stylesheet" href="../css/Style.css" />
+</head>
+<body class="login-page auth-pending">
+
+  <div class="login-container">
+    <h1>KIRAN TECH</h1>
+    <h2>Sign in to access your portal</h2>
+
+    <div id="error-message" class="alert alert-error" role="alert"></div>
+
+    <form id="loginForm" novalidate>
+      <div class="form-group">
+        <label for="email">Account Email</label>
+        <input type="email" id="email" name="email" placeholder="name@company.com" required autocomplete="email" />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" required autocomplete="current-password" />
+      </div>
+
+      <div class="auth-links-row">
+        <span></span>
+        <a href="../forgot-password/">Forgot Password?</a>
+      </div>
+
+      <button type="submit" id="submit-btn" class="login-submit">
+        <span class="spinner" aria-hidden="true"></span>
+        <span class="btn-text">Sign In</span>
+      </button>
+    </form>
+
+    <div class="register-text">
+      Don't have an account? <a href="../signup/">Create an Account</a>
+    </div>
+    <a href="../index.html" class="back-home">&larr; Return to Home</a>
+  </div>
+
+  <script type="module">
+    import { redirectIfAuthenticated, signInUser } from '../js/auth.js';
+
+    await redirectIfAuthenticated();
+
+    const form = document.getElementById('loginForm');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const submitBtn = document.getElementById('submit-btn');
+    const errorBox = document.getElementById('error-message');
+    const btnText = submitBtn.querySelector('.btn-text');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBox.classList.remove('visible');
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!email || !password) {
+        errorBox.textContent = 'Please enter both your email address and password.';
+        errorBox.classList.add('visible');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.classList.add('loading');
+      btnText.textContent = 'Signing in...';
+
+      try {
+        await signInUser(email, password);
+        const params = new URLSearchParams(window.location.search);
+        const redirect = params.get('redirect');
+        window.location.replace(redirect ? decodeURIComponent(redirect) : '../dashboard/');
+      } catch (err) {
+        errorBox.textContent = err.message || 'Invalid credentials provided.';
+        errorBox.classList.add('visible');
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('loading');
+        btnText.textContent = 'Sign In';
+      }
+    });
+  </script>
+</body>
+</html>

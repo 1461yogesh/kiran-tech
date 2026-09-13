@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiran Tech | Operations & Admin Desk</title>
+  <link rel="stylesheet" href="../css/Style.css">
+  <script type="module" src="../js/admin.js"></script>
+  <style>
+    .admin-notes-section {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .admin-notes-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .admin-notes-textarea {
+      width: 100%;
+      min-height: 65px;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13.5px;
+      resize: vertical;
+      background: #fdfdfd;
+      outline: none;
+      box-sizing: border-box;
+    }
+    .admin-notes-textarea:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+    .notes-actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+    }
+    .save-notes-btn {
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 4px;
+      border: none;
+      background-color: var(--navy);
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .save-notes-btn:hover:not(:disabled) {
+      background-color: var(--navy-light);
+    }
+    .save-notes-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .notes-status-indicator {
+      font-size: 12px;
+      color: var(--success);
+      font-weight: 600;
+      display: none;
+    }
+    .filter-client-btn {
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #eef5ff;
+      color: var(--primary);
+      border: 1px solid #c8ddff;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-client-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+    .optimistic-updating {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+    .card-actions-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body class="auth-pending">
+
+  <header class="dashboard-header">
+    <a href="../index.html" class="logo">KIRAN TECH &bull; OPERATIONS DESK</a>
+    <nav>
+      <a href="../dashboard/">My Dashboard</a>
+      <a href="../requests/">Customer View</a>
+      <a href="../index.html">Home</a>
+      <button class="logout-btn" data-logout type="button">Logout</button>
+    </nav>
+  </header>
+
+  <main class="admin-page">
+    <section class="admin-summary">
+      <div><strong id="count-total">0</strong><span>Total Tickets</span></div>
+      <div><strong id="count-pending">0</strong><span>Pending Review</span></div>
+      <div><strong id="count-progress">0</strong><span>In Progress</span></div>
+      <div><strong id="count-completed">0</strong><span>Completed</span></div>
+      <div><strong id="count-customers">0</strong><span>Total Clients</span></div>
+    </section>
+
+    <section class="admin-toolbar">
+      <div class="admin-tabs">
+        <button id="tab-requests" class="tab-btn active" type="button">Service Tickets</button>
+        <button id="tab-customers" class="tab-btn" type="button">Client Directory</button>
+      </div>
+
+      <div class="admin-filters">
+        <input type="text" id="admin-search" class="admin-search-input" placeholder="Search name, company, email, ID...">
+        
+        <select id="status-filter" class="admin-filter-select">
+          <option value="ALL">All Statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Completed">Completed</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+
+        <select id="service-filter" class="admin-filter-select">
+          <option value="ALL">All Categories</option>
+          <option value="plc">PLC Programming</option>
+          <option value="robot">Robot Programming</option>
+          <option value="mechanical">Mechanical Work</option>
+          <option value="components">Components</option>
+        </select>
+
+        <button id="export-csv-btn" class="btn-outline" style="font-size: 13.5px; font-weight: 600;" type="button">Export CSV</button>
+      </div>
+    </section>
+
+    <div id="error-banner" class="alert alert-error" role="alert"></div>
+    <div id="success-banner" class="alert alert-success" role="alert"></div>
+
+    <!-- Tab 1: Service Requests View -->
+    <section id="view-requests">
+      <div id="admin-requests-list" class="admin-requests">
+        <div class="empty-state">Initializing operations desk...</div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Client Directory View -->
+    <section id="view-customers" style="display: none;">
+      <div id="admin-customers-list" class="customer-grid">
+        <div class="empty-state">Loading client directory...</div>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
